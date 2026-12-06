@@ -1,0 +1,234 @@
+/* ============================================================================
+   Little Library — Reader typography & Graphite & Zinc tokens
+   ============================================================================ */
+
+:root {
+  --ll-accent: var(--foreground);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================================
+   Reader mode — typography for extracted article content.
+   Every block is rendered by ReaderView as plain React elements; these rules
+   only describe the visual rhythm, they never allow page HTML through.
+   ============================================================================ */
+
+.ll-reader-title {
+  font-family: var(--font-sans);
+  text-wrap: balance;
+}
+
+.ll-reader-lede {
+  font-family: var(--font-sans);
+  text-wrap: pretty;
+}
+
+.ll-reader-prose {
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.78;
+  color: color-mix(in srgb, var(--foreground) 94%, transparent);
+  text-wrap: pretty;
+}
+
+.ll-reader-prose > * + * {
+  margin-top: 1.3rem;
+}
+
+.ll-reader-prose > h2,
+.ll-reader-prose > h3,
+.ll-reader-prose > h4 {
+  color: var(--foreground);
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  scroll-margin-top: 5rem;
+}
+
+.ll-reader-prose > h2 {
+  margin-top: 2.5rem;
+  font-size: 1.65rem;
+  line-height: 1.25;
+}
+
+.ll-reader-prose > h3 {
+  margin-top: 2.1rem;
+  font-size: 1.3rem;
+  line-height: 1.3;
+}
+
+.ll-reader-prose > h4 {
+  margin-top: 1.8rem;
+  font-size: 1.1rem;
+  line-height: 1.35;
+}
+
+.ll-reader-prose p {
+  margin: 0;
+}
+
+.ll-reader-prose a {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--foreground) 35%, transparent);
+  transition: text-decoration-color 120ms ease;
+}
+
+.ll-reader-prose a:hover {
+  text-decoration-color: var(--foreground);
+}
+
+.ll-reader-prose strong {
+  font-weight: 650;
+  color: var(--foreground);
+}
+
+.ll-reader-prose blockquote {
+  border-left: 2px solid var(--muted-foreground);
+  padding: 0.15rem 0 0.15rem 1.25rem;
+  color: var(--muted-foreground);
+  font-style: italic;
+}
+
+.ll-reader-prose hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 2.2rem auto;
+  width: 40%;
+}
+
+.ll-reader-code {
+  position: relative;
+  margin: 1.6rem 0;
+}
+
+.ll-reader-code-language {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+  pointer-events: none;
+}
+
+.ll-reader-prose pre {
+  background: var(--muted);
+  border-radius: 0.75rem;
+  padding: 1rem 1.1rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.65;
+  tab-size: 2;
+}
+
+.ll-reader-prose pre code {
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+}
+
+.ll-reader-prose :not(pre) > code {
+  background: var(--muted);
+  border-radius: 0.3rem;
+  padding: 0.12em 0.35em;
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+}
+
+.ll-reader-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ll-reader-list li {
+  position: relative;
+  padding-left: 1.45rem;
+}
+
+.ll-reader-list li + li {
+  margin-top: 0.55rem;
+}
+
+.ll-reader-marker {
+  position: absolute;
+  left: 0;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.92em;
+}
+
+.ll-reader-figure {
+  margin: 1.8rem 0;
+}
+
+.ll-reader-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.9rem;
+  background: var(--muted);
+}
+
+.ll-reader-figure figcaption {
+  margin-top: 0.6rem;
+  text-align: center;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+
+.ll-reader-table-wrap {
+  overflow-x: auto;
+  margin: 1.7rem 0;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+
+.ll-reader-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.ll-reader-table th,
+.ll-reader-table td {
+  border-bottom: 1px solid var(--border);
+  padding: 0.55rem 0.8rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.ll-reader-table th {
+  background: var(--muted);
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.ll-reader-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.ll-reader-block-active {
+  border-radius: 0.35rem;
+  background: color-mix(in srgb, var(--foreground) 8%, transparent);
+  box-shadow: 0 0 0 0.7rem color-mix(in srgb, var(--foreground) 8%, transparent);
+  transition: background-color 180ms ease;
+}

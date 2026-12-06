@@ -1,0 +1,81 @@
+{
+  "schema_version": 2,
+  "id": "little-library",
+  "name": "Bibliothèque",
+  "description": "Personal read-it-later library with themed shelves, reader mode, TTS narration, and AI assistant",
+  "version": "1.0.0",
+  "sdk_version": "^1.0.0",
+  "author": {
+    "name": "Stan",
+    "url": "https://github.com/Stan-btw"
+  },
+  "repository": "https://github.com/Stan-btw/grove-ext-little-library",
+  "category": "learning",
+  "icon": {
+    "lucide": "BookOpen",
+    "sfSymbol": "books.vertical",
+    "emoji": "📚"
+  },
+  "runtime": "host-esm",
+  "entry": "dist/entry.js",
+  "style": "dist/style.css",
+  "keywords": [
+    "library",
+    "bibliotheque",
+    "reading",
+    "articles",
+    "reader",
+    "bookmarks",
+    "tts"
+  ],
+  "capabilities": [
+    "spawn_windows",
+    "dashboard_tab",
+    "register_agent_tools",
+    "use_tts",
+    "access_network",
+    "storage"
+  ],
+  "dashboard": {
+    "section": "learning",
+    "label": "Bibliothèque",
+    "order": 15,
+    "embedded": true,
+    "popoutWindowId": "little-library"
+  },
+  "launcher": {
+    "commands": [
+      {
+        "id": "open-little-library",
+        "title": "Bibliothèque",
+        "subtitle": "Read-it-later library, reader mode & TTS narration",
+        "keywords": [
+          "library",
+          "bibliotheque",
+          "reading",
+          "articles",
+          "reader"
+        ],
+        "icon": {
+          "emoji": "📚"
+        },
+        "action": {
+          "type": "open_window",
+          "windowId": "little-library"
+        }
+      }
+    ]
+  },
+  "windows": [
+    {
+      "id": "little-library",
+      "label": "Bibliothèque",
+      "width": 1160,
+      "height": 760,
+      "singleInstance": true
+    }
+  ],
+  "backend": {
+    "type": "none"
+  }
+}
