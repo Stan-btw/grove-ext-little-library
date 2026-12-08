@@ -72,7 +72,8 @@
       "label": "Bibliothèque",
       "width": 1160,
       "height": 760,
-      "singleInstance": true
+      "singleInstance": true,
+      "frameless": true
     }
   ],
   "backend": {
